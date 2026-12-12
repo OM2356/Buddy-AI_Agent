@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noImplicitAny": true,
+    "strict": true
+  },
+  "include": ["server/**/*.ts", "api/**/*.ts", "shared/**/*.ts", "scripts/**/*.ts", "server.ts"]
+}

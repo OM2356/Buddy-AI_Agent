@@ -1,0 +1,6 @@
+{
+  "name": "Buddy Elder AI",
+  "description": "Calm, accessible AI companion, scam shield, daily check-in, digital safety lessons, reminders, and caregiver portal for older adults and families.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
