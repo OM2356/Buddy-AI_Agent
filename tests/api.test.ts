@@ -175,8 +175,8 @@ describe('Buddy Elder AI API & Security Integration Suite', () => {
         method: 'POST',
         body: { email: 'a@b.com', password: 'Password123!' },
       });
-      // Since test DB is injected, login hits verify/createServerSession or returns 401 if user missing;
-      // verify signSessionJwt fails closed when JWT_SECRET is absent in production:
+      expect(missingJwt.status).toBe(401);
+      // Verify signSessionJwt fails closed when JWT_SECRET is absent in production:
       const { signSessionJwt } = await import('../server/auth.ts');
       expect(() => signSessionJwt({ sub: 'u1', role: 'senior', jti: 'j1' })).toThrow(/JWT_SECRET/);
 
@@ -184,9 +184,12 @@ describe('Buddy Elder AI API & Security Integration Suite', () => {
       const { isProductionWithoutDatabase } = await import('../server/db.ts');
       expect(isProductionWithoutDatabase()).toBe(true);
     } finally {
-      process.env.NODE_ENV = prevNodeEnv;
-      if (prevJwt) process.env.JWT_SECRET = prevJwt;
-      if (prevDb) process.env.DATABASE_URL = prevDb;
+      if (prevNodeEnv === undefined) delete process.env.NODE_ENV;
+      else process.env.NODE_ENV = prevNodeEnv;
+      if (prevJwt === undefined) delete process.env.JWT_SECRET;
+      else process.env.JWT_SECRET = prevJwt;
+      if (prevDb === undefined) delete process.env.DATABASE_URL;
+      else process.env.DATABASE_URL = prevDb;
     }
   });
 
